@@ -173,7 +173,7 @@ dash.calc('events', {
 
 // ---------- tabs ----------
 window.cpOpen = function (id) {
-  const ok = ['home', 'ladder', 'player', 'weapons', 'chem', 'balance', 'season', 'nights', 'play', 'skins', 'faq'];
+  const ok = ['home', 'ladder', 'player', 'weapons', 'chem', 'balance', 'season', 'nights', 'play', 'skins', 'faq', 'privacy'];
   if (!ok.includes(id)) id = 'home';
   window.cpS.tab = id;
   document.querySelectorAll('.cp-page').forEach(s => { s.hidden = s.id !== id; });

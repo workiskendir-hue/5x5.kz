@@ -29,7 +29,7 @@ We are a group of school friends who play CS2 5×5 every week on public platform
 - **Skins.** WeaponPaints-compatible loadout picker, with weekly market prices and ready-made packs.
 - **Login.** Steam login (OpenID). No passwords.
 - **Import.** One-click match import: a bookmarklet on your CyberShoke "Sessions" page sends new matches. GitHub Actions recalculates everything and redeploys.
-- **Languages.** Russian, English and Kazakh landing page. Mobile-first.
+- **Mobile-first.** Works on phones: lobby, chat and stats included.
 
 | Balance | Lobby | Player |
 |---|---|---|
@@ -48,7 +48,7 @@ CyberShoke "Sessions" page ──bookmarklet──▶ Cloudflare Worker (/api/im
 ```
 
 - `v2/`: the app (vanilla JS, a single page; `views*.js`).
-- `standalone/`: styles, landing, i18n, Steam login client. `build.py` bundles everything into one `site/index.html`.
+- `standalone/`: styles, i18n, Steam login client. `build.py` bundles everything into one `site/index.html`.
 - `worker/index.mjs`: the API. Steam login, shared game-night state, loadouts, Steam avatars, import queue. Storage is Cloudflare D1.
 - `unify.py`, `r3.py`, `r3_swing_np.py`: stats pipeline, Rating 3.0 and the round win-probability model for Swing.
 - `scripts/`: importer (`parse_t.py`, `import_pending.py`), demo league generator, weekly skin prices.
