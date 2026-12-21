@@ -167,7 +167,7 @@ def apply(pm, S):
     # regression for maps without rounds
     def x(r):
         R = r['R']
-        return [r['won'], r['k'] / R, r['d'] / R, r['fk'] / R, r['fd'] / R, r['clutch'] / R, (r['k3'] + r['k4'] + r['k5']) / R, r['adr'] / 100, min(r['kast'], 100) / 100, r['a'] / R]
+        return [r['won'], r['k'] / R, r['d'] / R, r['fk'] / R, r['fd'] / R, r['clutch'] / R, (r['k3'] + r['k4'] + r['k5']) / R, r['adr'] / 100, min(r['kast'] if r['kast'] is not None else 72, 100) / 100, r['a'] / R]
     X = np.array([x(r) for r in have]); y = np.array([S[(r['mid'], r['pid'])]['swing'] for r in have])
     rg = Ridge(alpha=0.5).fit(X, y)
     pred = rg.predict(X); r2 = 1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum()
@@ -180,7 +180,7 @@ def apply(pm, S):
     def per(r):
         R = r['R']
         mk = (r.get('k2', 0) or 0) * 1 + r['k3'] * 2 + r['k4'] * 3 + r['k5'] * 4
-        return dict(kills=r['k'] * r['_eco'] / R, damage=r['adr'] * r['_eco'], survival=max(0.0, 1 - r['d'] / R), kast=min(r['kast'], 100), mk=mk / R)
+        return dict(kills=r['k'] * r['_eco'] / R, damage=r['adr'] * r['_eco'], survival=max(0.0, 1 - r['d'] / R), kast=min(r['kast'] if r['kast'] is not None else 72, 100), mk=mk / R)
     P = [per(r) for r in pm]
     avg = {k: np.mean([p[k] for p in P]) for k in P[0]}
     ks = np.std([p['kills'] / avg['kills'] for p in P]); ss = np.std([r['swing'] for r in pm])

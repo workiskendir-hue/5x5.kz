@@ -104,7 +104,7 @@ dash.calc('league', {
         kd: d ? Math.round(k / d * 100) / 100 : null,
         adr: Math.round(L.reduce((s, r) => s + r.adr * r.R, 0) / R * 10) / 10,
         hs: k ? Math.round(L.reduce((s, r) => s + r.hs * r.k, 0) / k * 10) / 10 : null,
-        kast: Math.round(L.reduce((s, r) => s + r.kast * r.R, 0) / R * 10) / 10,
+        kast: (() => { const K = L.filter(r => r.kast != null), KR = K.reduce((s, r) => s + r.R, 0); return KR ? Math.round(K.reduce((s, r) => s + r.kast * r.R, 0) / KR * 10) / 10 : null; })(),
         fk, fd, entry: fk + fd ? Math.round(fk / (fk + fd) * 1000) / 10 : null,
         clutches: S('clutch'), clutch_pg: S('clutch') / L.length, aces: S('k5'), k4: S('k4'), assists_pr: S('a') / R, fk_pr: fk / R,
         max_kills: Math.max(...L.map(r => r.k)), best_rating: Math.max(...L.map(r => r.rating)), best_streak: best,

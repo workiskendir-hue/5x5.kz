@@ -23,6 +23,7 @@ We are a group of school friends who play CS2 5×5 every week on public platform
 ## Features
 
 - Telegram bot: tonight's poll with buttons in your group chat, leaderboard, automatic game-night results.
+- FACEIT import: matches where your league plays together, pulled hourly.
 - Story images (1080×1920) for the game night and for a player card, one tap to share.
 
 - **Ratings.** Rating 3.0 (kills, round Swing, damage, survival, KAST, multi-kills), league points (Elo), form and seasons.
@@ -75,6 +76,13 @@ Manual route: fork, then **Cloudflare → Workers & Pages → Create → Import 
 1. Create a bot with [@BotFather](https://t.me/BotFather), add its token as the secret `TG_TOKEN`.
 2. Sign in on your site as an admin, open **Profile → Settings** and press **Connect Telegram bot** (sets the webhook and commands).
 3. Add the bot to your group chat. `/ks 20 21 22` starts tonight's poll with buttons; players link their Steam from **Profile → Settings → Link Telegram**. `/top` shows the leaderboard. After each game night the bot posts the results by itself.
+
+### FACEIT import (optional)
+
+1. Create an app at [developers.faceit.com](https://developers.faceit.com) and copy a **Server side** API key.
+2. In your GitHub repo: **Settings → Secrets and variables → Actions → New repository secret**, name `FACEIT_API_KEY`.
+
+The hourly importer then looks up every league player on FACEIT and pulls recent CS2 matches where at least 8 of 10 players are from your league (change with `"faceit": {"min_league": 8}` in `league.config.json`). FACEIT gives no round data, so these maps have no KAST or sides; the rating uses HLTV 1.0.
 
 ### Start with your own matches
 

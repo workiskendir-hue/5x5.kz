@@ -1,4 +1,4 @@
-name: Импорт матчей CyberShoke
+name: Импорт матчей (CyberShoke, FACEIT)
 on:
   repository_dispatch: {types: [import]}
   workflow_dispatch:
@@ -14,6 +14,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install -q numpy scikit-learn
       - run: python scripts/import_pending.py
+        env: {FACEIT_API_KEY: ${{ secrets.FACEIT_API_KEY }}}
       - run: |
           MSG=$(cat .import_summary); rm -f .import_summary
           if [ -z "$MSG" ]; then echo "нечего добавлять"; exit 0; fi

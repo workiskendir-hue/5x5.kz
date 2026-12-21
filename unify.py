@@ -64,8 +64,21 @@ for m in fm['maps']:
         for b,n in row.items(): duel[(uidst.get(a,'fc'+a),uidst.get(b,'fc'+b))]+=n
     for u,w in (m.get('weapons') or {}).items():
         for wn,n in w.items(): weap[(uidst.get(u,'fc'+u),wn)]+=n
+# FACEIT (scripts/faceit_fetch.py): без раундов — нет KAST, сторон, дуэлей; рейтинг HLTV 1.0
+for m in ld('raw/faceit_maps.json',{'maps':[]})['maps']:
+    mid='fi%s_%d'%(m['id'].split('-')[0],m['n'])
+    matches.append(dict(mid=mid,plat='FACEIT',date=m['t'],map=mapname(m['map']),score_a=m['score'][0],score_b=m['score'][1],winner='A' if m['winner']==0 else 'B',rounds=m['R']))
+    for p in m['players']:
+        s=canon(p['sid']) if p.get('sid') else 'fi'+str(p['fid'])
+        names[s][p['name']]=max(names[s].get(p['name'],''),m['t'])
+        R=m['R']; k1=max(0,p['k']-2*p['k2']-3*p['k3']-4*p['k4']-5*p['k5'])
+        pm.append(dict(mid=mid,plat='FACEIT',date=m['t'],map=mapname(m['map']),pid=s,team='A' if p['team']==0 else 'B',
+            won=p['won'],R=R,k=p['k'],d=p['d'],a=p['a'],adr=p['adr'],hs=p['hs'],kast=None,fk=p['fk'],fd=p.get('fd',0),
+            k2=p['k2'],k3=p['k3'],k4=p['k4'],k5=p['k5'],clutch=p['clutch'],
+            rating=round(hltv(p['k'],p['d'],R,k1,p['k2'],p['k3'],p['k4'],p['k5']),3),t_k=None,t_d=None,ct_k=None,ct_d=None))
 for r in pm:
     r['rating1']=r['rating']
+    if r['kast'] is None: continue
     r['rating']=round(hltv2(r['k'],r['d'],r['a'],r['R'],r['adr'],min(r['kast'],100)),3)
 import os
 if os.path.exists('raw/r3_swing_out.txt'):
