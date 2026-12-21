@@ -22,6 +22,9 @@ We are a group of school friends who play CS2 5×5 every week on public platform
 
 ## Features
 
+- Telegram bot: tonight's poll with buttons in your group chat, leaderboard, automatic game-night results.
+- Story images (1080×1920) for the game night and for a player card, one tap to share.
+
 - **Ratings.** Rating 3.0 (kills, round Swing, damage, survival, KAST, multi-kills), league points (Elo), form and seasons.
 - **Fair teams.** Balance 10 players into 5v5 with win odds. You get alternative splits, plus chemistry and duel stats for pairs.
 - **Game-night flow.** Who's in and at what time → roster (or paste the list from your group chat) → lobby styled like CyberShoke/FastCup: Bo1/3/5, map picks, settings, team chat → live score → results and MVP. State is shared in real time.
@@ -55,15 +58,23 @@ CyberShoke "Sessions" page ──bookmarklet──▶ Cloudflare Worker (/api/im
 
 ## Deploy your own league (15 minutes)
 
-You need a GitHub account, a free Cloudflare account and a Steam account.
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/workiskendir-hue/5x5.kz)
 
-1. **Fork** this repo.
-2. **Cloudflare → Storage & databases → D1 → Create database.** Name it `5x5-kz` and copy its ID into `wrangler.jsonc` (`database_id`).
-3. In `wrangler.jsonc`, set `ADMIN_SIDS` to your SteamID64. Admins get the import bookmarklet.
-4. Edit `league.config.json`: league name, your site URL, guests (players shown separately), aliases for second accounts.
-5. **Cloudflare → Workers & Pages → Create → Import a repository**, then pick your fork. Leave the deploy command as `npx wrangler deploy`.
-6. In the Worker **Settings → Variables and secrets**, add the secret `STEAM_API_KEY` (get it at https://steamcommunity.com/dev/apikey). It shows Steam names and avatars.
-7. Optional: for instant updates after an import, add a secret `GH_TOKEN`. Use a fine-grained GitHub token with *Contents: read & write* on your fork. Without it, the importer runs hourly in the evening (see `.github/workflows/import.yml`).
+The button forks the repo into your GitHub, creates the D1 database and deploys the Worker. It asks for `STEAM_API_KEY` (get it at https://steamcommunity.com/dev/apikey); `TG_TOKEN` and `GH_TOKEN` are optional and can stay empty.
+
+After the first deploy:
+
+1. In your fork, set `ADMIN_SIDS` in `wrangler.jsonc` to your SteamID64. Admins get the import bookmarklet.
+2. Edit `league.config.json`: league name, your site URL (`https://<name>.<subdomain>.workers.dev`), guests, aliases for second accounts. Push, and Cloudflare redeploys.
+3. Optional: for instant updates after an import, add the secret `GH_TOKEN` (fine-grained GitHub token, *Contents: read & write* on your fork). Without it, the importer runs hourly in the evening (see `.github/workflows/import.yml`).
+
+Manual route: fork, then **Cloudflare → Workers & Pages → Create → Import a repository**, deploy command `npx wrangler deploy`, then add the secrets in **Settings → Variables and secrets**.
+
+### Telegram bot (optional)
+
+1. Create a bot with [@BotFather](https://t.me/BotFather), add its token as the secret `TG_TOKEN`.
+2. Sign in on your site as an admin, open **Profile → Settings** and press **Connect Telegram bot** (sets the webhook and commands).
+3. Add the bot to your group chat. `/ks 20 21 22` starts tonight's poll with buttons; players link their Steam from **Profile → Settings → Link Telegram**. `/top` shows the leaderboard. After each game night the bot posts the results by itself.
 
 ### Start with your own matches
 
@@ -107,4 +118,4 @@ MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE.md). Not affiliated with Valve, 
 
 Мы сделали его для своей компании одноклассников, которые каждую неделю играют 5×5, и выкладываем для всех.
 
-Хостинг бесплатный, на Cloudflare. Как развернуть свою лигу — раздел [Deploy your own league](#deploy-your-own-league-15-minutes) выше: форк, база D1, импорт репозитория в Cloudflare, ключ Steam. Матчи загружаются закладкой «⇪ Отправить в 5x5» со страницы «Сессии» на CyberShoke.
+Хостинг бесплатный, на Cloudflare. Развернуть свою лигу — кнопка «Deploy to Cloudflare» в разделе [Deploy your own league](#deploy-your-own-league-15-minutes) выше: она сама сделает форк, базу D1 и деплой, спросит ключ Steam. Есть Telegram-бот лиги (сбор кнопками в чате, топ, итоги вечера) и картинки для сторис. Матчи загружаются закладкой «⇪ Отправить в 5x5» со страницы «Сессии» на CyberShoke.

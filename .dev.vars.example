@@ -1,0 +1,7 @@
+# Секреты для Cloudflare. Кнопка Deploy спросит их при развёртывании.
+# Steam Web API key: https://steamcommunity.com/dev/apikey
+STEAM_API_KEY=
+# Необязательно: бот лиги от @BotFather
+TG_TOKEN=
+# Необязательно: fine-grained GitHub token (Contents: read & write) для мгновенного импорта
+GH_TOKEN=

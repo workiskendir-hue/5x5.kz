@@ -5,7 +5,8 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {"directory": "./site", "binding": "ASSETS"},
-  "d1_databases": [{"binding": "DB", "database_name": "5x5-kz", "database_id": "PASTE-YOUR-D1-DATABASE-ID"}],
+  "d1_databases": [{"binding": "DB", "database_name": "5x5-kz"}],
   "vars": {"ADMIN_SIDS": "YOUR_STEAMID64"},
+  "triggers": {"crons": ["*/10 * * * *"]},
   "observability": {"enabled": true}
 }

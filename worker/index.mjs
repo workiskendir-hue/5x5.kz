@@ -7,6 +7,7 @@
 // Хранилище: D1 (binding DB), таблица kv(k, v, ver). Секреты: STEAM_API_KEY, SESSION_SECRET (необязателен).
 import {createHmac, randomBytes, timingSafeEqual} from 'node:crypto';
 import {Buffer} from 'node:buffer';
+import {makeTg} from './tg.mjs';
 
 const json = (o, status = 200, h) => new Response(JSON.stringify(o), {status, headers: Object.assign({'Content-Type': 'application/json', 'Cache-Control': 'no-store'}, h || {})});
 const go = to => new Response(null, {status: 302, headers: {Location: to, 'Cache-Control': 'no-store'}});
@@ -176,13 +177,28 @@ async function imports(req, env, url) {
   return json({error: 'not_found'}, 404, CORS);
 }
 
+// ---- Telegram ----
+const tgSig = async (env, sid) => (await sign(env, 'tglink:' + sid)).slice(0, 12);
+async function verifySid(env, payload) { const sid = payload.slice(0, 17), sig = payload.slice(18); return /^\d{17}$/.test(sid) && sig && sig === await tgSig(env, sid) ? sid : null; }
+const tg = makeTg({kget, kset, db, json, sign, verifySid});
+async function tgRoutes(req, env, url, origin) {
+  if (url.pathname === '/api/tg/hook') return (await tg.handle(req, env, url)) || json({ok: true});
+  if (!env.TG_TOKEN) return json({error: 'no_tg_token'}, 503);
+  const u = await userOf(env, req); if (!u) return json({error: 'auth'}, 401);
+  if (url.pathname === '/api/tg/link') { const bot = await tg.botName(env); if (!bot) return json({error: 'no_bot'}, 503); return json({url: 'https://t.me/' + bot + '?start=L' + u.sid + '_' + await tgSig(env, u.sid), bot}); }
+  if (url.pathname === '/api/tg/setup') { if (!ADMINS(env).includes(u.sid)) return json({error: 'forbidden'}, 403); return json(await tg.setup(env, origin)); }
+  return json({error: 'not_found'}, 404);
+}
+
 export default {
-  async fetch(req, env) {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(tg.cron(env).catch(e => console.log('cron', e))); },
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname;
     const origin = (env.SITE_URL || url.origin).replace(/\/$/, '');
     try {
       if (p.startsWith('/api/steam/')) return await steam(req, env, url, origin);
-      if (p === '/api/state') return await state(req, env);
+      if (p.startsWith('/api/tg/')) return await tgRoutes(req, env, url, origin);
+      if (p === '/api/state') { const r = await state(req, env); if (req.method === 'PUT' && r.status === 200 && env.TG_TOKEN) ctx.waitUntil(tg.refreshPolls(env, origin).catch(() => {})); return r; }
       if (p === '/api/loadout') return await loadout(req, env);
       if (p === '/api/import' || p.startsWith('/api/import/')) return await imports(req, env, url);
       if (p === '/api/players') return await players(req, env, url);

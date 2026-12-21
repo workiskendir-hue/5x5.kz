@@ -148,7 +148,7 @@ boot='''
 </script>'''
 SA=CS+'standalone/'
 srcs=lambda f: open(SA+f[3:] if f.startswith('SA:') else V+f).read()
-js=''.join('<script>\n'+srcs(f).replace('</script','<\\/script')+'\n</script>\n' for f in ['core.js','SA:i18n.js','SA:steam.js','views1.js','views2.js','views3.js','views4.js','views5.js','names.js','views6.js','views7.js','views8.js','views9.js'])
+js=''.join('<script>\n'+srcs(f).replace('</script','<\\/script')+'\n</script>\n' for f in ['core.js','SA:i18n.js','SA:steam.js','views1.js','views2.js','views3.js','views4.js','views5.js','names.js','views6.js','views7.js','views8.js','views9.js','views10.js'])
 THEME=theme_css+layout+open(CS+'standalone/banner.css').read()+open(CS+'standalone/play.css').read()+open(CS+'standalone/skins2.css').read()+open(CS+'standalone/gather.css').read()+open(CS+'standalone/me.css').read()
 FONTS=fonts_html
 out=f'''<!DOCTYPE html>
@@ -199,3 +199,24 @@ os.makedirs(CS+'site',exist_ok=True); open(CS+'site/index.html','w').write(out)
 print(len(out.encode())/1e6,'MB')
 # список уже загруженных матчей CyberShoke (для закладки импорта)
 json.dump(sorted({m['id'] for m in json.load(open(CS+'raw/cybershoke_full.json'))['matches']}), open(CS+'site/cs_ids.json','w'), separators=(',',':'))
+# данные для Telegram-бота: игроки, топ, последний вечер
+def _bot_json():
+    import datetime as _dt
+    pmr=json.load(open(V+'pm.json')); mts=json.load(open(V+'matches.json')); pls=json.load(open(V+'players.json')); stm=json.load(open(V+'steam.json'))
+    nick={p['pid']:p['name'] for p in pls}
+    key=lambda iso:(_dt.datetime.fromisoformat(iso.replace('Z','+00:00'))+_dt.timedelta(hours=5-6)).date().isoformat()
+    last=max(key(m['date']) for m in mts) if mts else None
+    nm=[m for m in mts if key(m['date'])==last]; nm.sort(key=lambda m:m['date'])
+    ids={m['mid'] for m in nm}; agg={}
+    for r in pmr:
+        if r['mid'] in ids: a=agg.setdefault(r['pid'],[0,0,0]); a[0]+=r['rating']; a[1]+=1; a[2]+=r['won']
+    mvp=sorted([(v[0]/v[1],p,v[1],v[2]) for p,v in agg.items() if v[1]>=max(1,len(nm)//2)],reverse=True)[:3]
+    since=(_dt.date.fromisoformat(last)-_dt.timedelta(days=90)).isoformat() if last else ''
+    t={}
+    for r in pmr:
+        if key(r['date'])>=since: a=t.setdefault(r['pid'],[0,0]); a[0]+=r['rating']; a[1]+=1
+    top=sorted([(v[0]/v[1],p,v[1]) for p,v in t.items() if v[1]>=10],reverse=True)[:10]
+    return {'sid2pid':stm,'nick':nick,'top':[{'pid':p,'name':nick.get(p,p),'rating':round(x,2),'maps':n} for x,p,n in top],
+            'night':{'key':last,'maps':[{'map':m['map'],'a':m['score_a'],'b':m['score_b']} for m in nm],
+                     'mvp':[{'name':nick.get(p,p),'rating':round(x,2),'maps':n,'wins':w} for x,p,n,w in mvp]}}
+json.dump(_bot_json(),open(CS+'site/bot.json','w'),ensure_ascii=False,separators=(',',':'))

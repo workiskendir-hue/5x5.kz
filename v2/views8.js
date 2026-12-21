@@ -321,12 +321,21 @@
       dlg.append(h, sec);
       const su = window.cpSteam && window.cpSteam.user && window.cpSteam.user();
       if (su && su.token && /^https?:/.test(location.protocol)) {
+        const tgs = E_('section', 'cp-dlg-s cp-imp'); dlg.append(tgs);
+        fetch('/api/tg/link', {headers: {Authorization: 'Bearer ' + su.token}}).then(r => r.ok ? r.json() : null).then(j => {
+          if (!j || !j.url) { tgs.remove(); return; }
+          const a = E_('a', 'cp-btn primary', 'Привязать Telegram'); a.href = j.url; a.target = '_blank'; a.rel = 'noopener';
+          tgs.append(E_('h3', null, 'Telegram'), E_('p', 'g5-p', 'Привяжи свой Telegram — и отмечайся на КС кнопками прямо в чате компании. Бот: @' + j.bot + '. В чате напиши /ks 20 21 22, чтобы начать сбор.'), a);
+        }).catch(() => tgs.remove());
         const imp = E_('section', 'cp-dlg-s cp-imp'); dlg.append(imp);
         fetch('/api/import/key', {headers: {Authorization: 'Bearer ' + su.token}}).then(r => r.ok ? r.json() : null).then(j => {
           if (!j || !j.key) { imp.remove(); return; }
           const code = "javascript:(function(){var s=document.createElement('script');s.src='" + location.origin + "/cs-import.js?k=" + j.key + "&t='+Date.now();document.body.appendChild(s)})()";
           const a = E_('a', 'cp-btn primary cp-imp-bm', '⇪ Отправить в 5x5'); a.href = code; a.addEventListener('click', e => { e.preventDefault(); window.cpToast('Перетащи кнопку на панель закладок, а не нажимай здесь'); });
           imp.append(E_('h3', null, 'Импорт матчей с CyberShoke'), E_('p', 'g5-p', 'Перетащи кнопку на панель закладок браузера. После игры открой свою страницу «Сессии» на CyberShoke и нажми закладку — новые матчи сами попадут на сайт.'), a, E_('p', 'g5-note', 'Закладка личная: в ней твой ключ импорта. Не отправляй её другим.'));
+          const tb = E_('button', 'cp-btn', 'Подключить Telegram-бота'); tb.type = 'button';
+          tb.addEventListener('click', () => fetch('/api/tg/setup', {headers: {Authorization: 'Bearer ' + su.token}}).then(r => r.json()).then(x => window.cpToast(x.bot ? 'Бот @' + x.bot + ' подключён' + (x.hook ? '' : ', но вебхук не встал') : (x.error === 'no_tg_token' ? 'Сначала добавь секрет TG_TOKEN в Cloudflare' : 'Не вышло: ' + (x.error || '?')))).catch(() => window.cpToast('Сеть недоступна')));
+          imp.append(E_('p', 'g5-p', 'Telegram-бот: создай его у @BotFather, добавь токен секретом TG_TOKEN в Cloudflare и нажми кнопку — бот получит вебхук и команды.'), tb);
         }).catch(() => imp.remove());
       }
     };
