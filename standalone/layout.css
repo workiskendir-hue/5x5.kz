@@ -61,11 +61,11 @@ body{padding:0 12px 32px!important;max-width:1180px}
   body{padding:0 28px 40px 252px!important;max-width:1400px}
   .cp-tabs{position:fixed!important;left:0;top:0;bottom:0;width:224px;margin:0!important;padding:20px 12px!important;flex-direction:column!important;flex-wrap:nowrap!important;
     overflow-y:auto;border-bottom:0!important;border-right:1px solid #1c1c21!important;background:rgba(5,5,7,.92)!important;gap:2px!important}
-  .cp-brand{display:block;padding:4px 12px 20px;font-family:var(--mono);color:#00ffff;font-size:12px;line-height:1.5}
+  .cp-brand{display:block;padding:4px 12px 20px;font-family:var(--mono);color:#d4ff00;font-size:12px;line-height:1.5}
   .cp-brand b{display:block;font-family:var(--font-anthropic-sans);color:#fff;font-size:18px;font-weight:600;letter-spacing:-.01em}
   .cp-tab{text-align:left;border:0!important;border-radius:10px;padding:10px 12px!important;font-size:13.5px!important}
   .cp-tab:hover{background:#101014;color:#fff!important}
-  .cp-tab.on{background:rgba(0,255,255,.08);box-shadow:inset 2px 0 0 #00ffff}
+  .cp-tab.on{background:rgba(212,255,0,.08);box-shadow:inset 2px 0 0 #d4ff00}
   .cp-head{padding-top:24px!important}
 }
 .cp-night-map{background:linear-gradient(180deg,#0c0c0f,#08080a);border-color:#1c1c21!important;margin-top:12px!important}

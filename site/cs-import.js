@@ -3,8 +3,8 @@
   const me = document.currentScript || [...document.scripts].pop();
   const src = new URL(me.src), KEY = src.searchParams.get('k'), SITE = src.origin;
   const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;z-index:2147483647;right:20px;bottom:20px;max-width:360px;background:#0d0d12;color:#fff;border:1px solid #00ffff;border-radius:12px;padding:14px 16px;font:14px/1.4 system-ui;box-shadow:0 10px 40px rgba(0,0,0,.6)';
-  const say = (t, done) => { box.innerHTML = '<b style="color:#00ffff">5x5.kz</b><br>' + t + (done ? '<br><span style="opacity:.6;font-size:12px">окно закроется через 15 с</span>' : ''); if (done) setTimeout(() => box.remove(), 15000); };
+  box.style.cssText = 'position:fixed;z-index:2147483647;right:20px;bottom:20px;max-width:360px;background:#0d0d12;color:#fff;border:1px solid #d4ff00;border-radius:12px;padding:14px 16px;font:14px/1.4 system-ui;box-shadow:0 10px 40px rgba(0,0,0,.6)';
+  const say = (t, done) => { box.innerHTML = '<b style="color:#d4ff00">5x5.kz</b><br>' + t + (done ? '<br><span style="opacity:.6;font-size:12px">окно закроется через 15 с</span>' : ''); if (done) setTimeout(() => box.remove(), 15000); };
   document.body.append(box);
   try {
     if (!/cybershoke\.net$/.test(location.hostname)) return say('Открой свою страницу сессий на cybershoke.net и нажми закладку там.', 1);
