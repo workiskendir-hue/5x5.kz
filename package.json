@@ -1,0 +1,11 @@
+{
+  "name": "5x5-kz",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  },
+  "devDependencies": {
+    "wrangler": "^4.174.0"
+  }
+}

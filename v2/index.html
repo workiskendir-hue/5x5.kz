@@ -1,0 +1,436 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<link rel="stylesheet" href="style.css">
+
+<div class="cp">
+  <header class="cp-head" id="top">
+    <div>
+      <h1 class="cp-title">Лига друзей · CS2</h1>
+      <p class="cp-sub" data-read lang="ru">Все наши кастомки с <b data-draw="firstDate" data-source="matches" data-field="date" data-row="0">—</b>: <b data-draw="nMatches" data-source="leagueTotals" data-field="matches" data-row="0">—</b> карт на FastCup и CyberShoke (серии Bo2/Bo3 считаются по картам). Лидер лиги — <b data-draw="leaderName" data-source="league" data-field="name" data-row="0">—</b> (<b data-draw="leaderElo" data-source="league" data-field="elo" data-row="0">—</b> очков).</p>
+    </div>
+    <nav class="cp-tabs" role="tablist">
+      <button type="button" class="cp-tab" data-tab="home">Главная</button>
+      <button type="button" class="cp-tab" data-tab="play">Играть 5x5</button>
+      <button type="button" class="cp-tab" data-tab="ladder">Рейтинг</button>
+      <button type="button" class="cp-tab" data-tab="nights">Last game</button>
+      <button type="button" class="cp-tab" data-tab="balance">Баланс</button>
+      <button type="button" class="cp-tab" data-tab="season">Сезоны</button>
+      <button type="button" class="cp-tab" data-tab="player">Игрок</button>
+      <button type="button" class="cp-tab" data-tab="weapons">Оружие</button>
+      <button type="button" class="cp-tab" data-tab="chem">Химия и дуэли</button>
+      <button type="button" class="cp-tab" data-tab="skins">Скины</button>
+      <button type="button" class="cp-tab" data-tab="faq">FAQ</button>
+    </nav>
+  </header>
+
+  <!-- ГЛАВНАЯ -->
+  <section id="home" class="cp-page">
+    <div class="cp-card cp-hero-me" id="me" data-draw="meHero" data-source="league pm eloHist"></div>
+    <div class="cp-card" id="mym">
+      <div class="cp-row"><h2 class="cp-h">Мои последние матчи</h2><span class="cp-cap">нажми на строку — откроется вечер</span></div>
+      <div data-draw="myMatches" data-source="pm eloHist matches"></div>
+    </div>
+    <div class="cp-card" id="recap">
+      <div class="cp-row">
+        <h2 class="cp-h">Итоги последних игр</h2>
+        <div class="cp-row cp-gap">
+          <button type="button" class="cp-btn cp-wsort cp-per on" data-p="days3">3 игровых дня</button>
+          <button type="button" class="cp-btn cp-wsort cp-per" data-p="week">Неделя</button>
+          <button type="button" class="cp-btn cp-wsort cp-per" data-p="month">Этот месяц</button>
+          <button type="button" class="cp-btn cp-wsort cp-per" data-p="prevmonth">Прошлый месяц</button>
+        </div>
+      </div>
+      <p class="cp-cap" data-draw="perLabel">—</p>
+      <div class="cp-awards" data-draw="perAwards" data-source="pm eloHist"></div>
+      <div class="cp-tablewrap cp-mt">
+        <table class="cp-table" data-source="pm">
+          <thead><tr><th>#</th><th class="l">Игрок</th><th>Игр</th><th>Рейтинг</th><th>Победы</th><th>Очки ±</th><th>K/D</th><th>ADR</th><th>HS %</th></tr></thead>
+          <tbody data-draw="perTable"></tbody>
+        </table>
+      </div>
+      <p class="cp-cap">Игровой день — вечер по Астане: катки после полуночи считаются в тот же вечер. «Этот месяц» и «Прошлый месяц» — календарные сезоны. В наградах MVP, «очки» и «урон» — от 40% сыгранных карт периода. «Очки ±» — сколько очков лиги игрок набрал или потерял за период.</p>
+
+      <h2 class="cp-h cp-mt">Последние игровые дни</h2>
+      <div class="cp-days" data-draw="dayRecaps" data-source="pm"></div>
+    </div>
+    <div class="cp-grid3">
+      <div class="cp-card" id="hot">
+        <h2 class="cp-h">🔥 В форме</h2>
+        <p class="cp-cap">Последние 30 дней против своего рейтинга за всё время, от 5 матчей.</p>
+        <ol class="cp-list" data-draw="hotList" data-source="league"></ol>
+      </div>
+      <div class="cp-card" id="cold">
+        <h2 class="cp-h">🧊 Не в форме</h2>
+        <p class="cp-cap">Те же 30 дней: у кого просадка сильнее всего.</p>
+        <ol class="cp-list" data-draw="coldList" data-source="league"></ol>
+      </div>
+      <div class="cp-card" id="mvp">
+        <h2 class="cp-h">🏆 MVP месяца</h2>
+        <p class="cp-cap">Лучший средний рейтинг за <span data-draw="mvpMonth">—</span>, от 5 матчей.</p>
+        <ol class="cp-list" data-draw="mvpList" data-source="pm"></ol>
+      </div>
+    </div>
+    <div class="cp-grid2">
+      <div class="cp-card" id="feed">
+        <h2 class="cp-h">Лента событий</h2>
+        <p class="cp-cap">Эйсы, 4k, 30+ киллов, рейтинг 2.0+ и клатчи — последние 25.</p>
+        <ul class="cp-feed" data-draw="feed" data-source="events"></ul>
+      </div>
+      <div class="cp-card" id="miles">
+        <h2 class="cp-h">🏅 Вехи</h2>
+        <p class="cp-cap">Юбилейные карты (каждая сотая), серии от 5 побед подряд, первый и каждый пятый эйс, новые рубежи очков от 1200. Последние 20.</p>
+        <ul class="cp-feed" data-draw="milestones" data-source="pm eloHist league"></ul>
+      </div>
+    </div>
+    <div class="cp-grid2">
+      <div class="cp-card" id="topduos">
+        <h2 class="cp-h">Лучшие дуэты</h2>
+        <p class="cp-cap">Винрейт, когда двое в одной команде, от 20 общих матчей.</p>
+        <ol class="cp-list" data-draw="topDuos" data-source="pairs"></ol>
+        <h2 class="cp-h cp-mt">Худшие дуэты</h2>
+        <ol class="cp-list" data-draw="badDuos" data-source="pairs"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЙТИНГ -->
+  <section id="ladder" class="cp-page" hidden>
+    <div class="cp-card">
+      <div class="cp-row">
+        <h2 class="cp-h">Рейтинг лиги</h2>
+        <div class="cp-row cp-gap"><div class="lb-seg cp-club"><button type="button" class="on" data-club="ktl">Свои</button><button type="button" data-club="all">Все</button></div><label class="cp-check"><input type="checkbox" id="cp-active-only" checked> только активные (играли за 60 дней)</label></div>
+      </div>
+      <p class="cp-cap">Очки лиги — Elo: растут за победы (больше, если соперники сильнее) и за игру выше своего уровня. Рейтинг — «Рейтинг 3.0» за всё время, форма — тот же рейтинг с упором на последние ~40 матчей. Нажмите на заголовок, чтобы отсортировать.</p>
+      <div class="cp-tablewrap">
+        <table class="cp-table" data-source="league" data-row-key="pid">
+          <thead><tr>
+            <th>#</th>
+            <th data-field="name" data-sort="name" class="l">Игрок</th>
+            <th data-field="role" data-sort="role" class="l">Роль</th>
+            <th data-field="elo" data-sort="elo">Очки</th>
+            <th data-field="rating" data-sort="rating">Рейтинг</th>
+            <th data-field="form" data-sort="form">Форма</th>
+            <th data-field="r30" data-sort="r30">30 дней</th>
+            <th data-field="games" data-sort="games">Карты</th>
+            <th data-field="winrate" data-sort="winrate">Победы</th>
+            <th data-field="kd" data-sort="kd">K/D</th>
+            <th data-field="adr" data-sort="adr">ADR</th>
+            <th data-field="hs" data-sort="hs">HS %</th>
+            <th data-field="kast" data-sort="kast">KAST</th>
+            <th data-field="entry" data-sort="entry">Энтри</th>
+            <th data-field="clutches" data-sort="clutches">Клатчи</th>
+            <th data-field="faceit" data-sort="faceit">Faceit</th>
+            <th data-field="last_played" data-sort="last_played">Посл. игра</th>
+          </tr></thead>
+          <tbody data-draw="ladderTable"></tbody>
+        </table>
+      </div>
+
+      <p class="cp-cap">Энтри — доля выигранных первых дуэлей раунда. Клатчи — выигранные раунды в меньшинстве.</p>
+    </div>
+  </section>
+
+  <!-- ИГРОК -->
+  <section id="player" class="cp-page" hidden>
+    <div class="cp-card">
+      <div class="cp-row">
+        <h2 class="cp-h">Профиль игрока</h2>
+        <select class="dash-select" data-draw="playerSelect" aria-label="Игрок" data-source="league"></select>
+      </div>
+      <p class="cp-cap" data-draw="playerAliases">—</p>
+      <div class="cp-kpis" data-draw="playerKpis" data-source="league"></div>
+    </div>
+    <div class="cp-card" id="elochart">
+      <h2 class="cp-h">Очки лиги по времени</h2>
+      <p class="cp-cap">Каждая точка — матч. Наведите, чтобы увидеть детали.</p>
+      <div class="cp-chart" data-draw="eloChart" data-source="eloHist"></div>
+    </div>
+    <div class="cp-grid2">
+      <div class="cp-card" id="pmaps">
+        <h2 class="cp-h">Карты</h2>
+        <table class="cp-table cp-small" data-source="pm">
+          <thead><tr><th class="l">Карта</th><th>Сыграно</th><th>Победы</th><th>Рейтинг</th></tr></thead>
+          <tbody data-draw="playerMaps"></tbody>
+        </table>
+      </div>
+      <div class="cp-card" id="psides">
+        <h2 class="cp-h">Сторона T и CT</h2>
+        <div data-draw="playerSides" data-source="pm"></div>
+        <h2 class="cp-h cp-mt">Оружие</h2>
+        <div data-draw="playerWeapons" data-source="weapons"></div>
+      </div>
+    </div>
+    <div class="cp-grid3">
+      <div class="cp-card" id="pmates">
+        <h2 class="cp-h">Лучшие напарники</h2>
+        <p class="cp-cap">Винрейт вместе, от 10 матчей.</p>
+        <ol class="cp-list" data-draw="playerMates" data-source="pairs"></ol>
+      </div>
+      <div class="cp-card" id="pnemesis">
+        <h2 class="cp-h">Немезида</h2>
+        <p class="cp-cap">Кто убивает игрока чаще всего.</p>
+        <ol class="cp-list" data-draw="playerNemesis" data-source="duels"></ol>
+      </div>
+      <div class="cp-card" id="pvictims">
+        <h2 class="cp-h">Любимая жертва</h2>
+        <p class="cp-cap">Кого игрок убивает чаще всего.</p>
+        <ol class="cp-list" data-draw="playerVictims" data-source="duels"></ol>
+      </div>
+    </div>
+    <div class="cp-card" id="precords">
+      <h2 class="cp-h">Рекорды и ачивки</h2>
+      <div class="cp-badges" data-draw="playerBadges" data-source="pm"></div>
+      <h2 class="cp-h cp-mt">Последние 10 карт</h2>
+      <div class="cp-tablewrap">
+        <table class="cp-table cp-small" data-source="pm">
+          <thead><tr><th class="l">Дата</th><th class="l">Площадка</th><th class="l">Карта</th><th>Итог</th><th>K</th><th>D</th><th>A</th><th>ADR</th><th>Рейтинг</th></tr></thead>
+          <tbody data-draw="playerLast"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ХИМИЯ -->
+  <section id="weapons" class="cp-page" hidden>
+    <div class="cp-card" id="wkings">
+      <h2 class="cp-h">Короли оружия</h2>
+      <p class="cp-cap">У кого больше всех киллов с каждым оружием. Ниже — лучший процент хедшотов среди тех, у кого с этим оружием от 100 киллов. Нажмите на карточку, чтобы открыть рейтинг.</p>
+      <div class="cp-awards" data-draw="wKings" data-source="weapons league"></div>
+    </div>
+    <div class="cp-card" id="wtable">
+      <div class="cp-row">
+        <h2 class="cp-h">Рейтинг по оружию</h2>
+        <select class="dash-select" data-draw="wSelect" aria-label="Оружие" data-source="weapons"></select>
+      </div>
+      <div class="cp-kpis" data-draw="wSummary" data-source="weapons"></div>
+      <div class="cp-actions">
+        <span class="cp-cap">Сортировать:</span>
+        <button type="button" class="cp-btn cp-wsort on" data-k="kills">Киллы</button>
+        <button type="button" class="cp-btn cp-wsort" data-k="hsp">HS %</button>
+        <button type="button" class="cp-btn cp-wsort" data-k="acc">Точность</button>
+        <button type="button" class="cp-btn cp-wsort" data-k="dmg">Урон</button>
+        <button type="button" class="cp-btn cp-wsort" data-k="share">Доля</button>
+      </div>
+      <div class="cp-tablewrap">
+        <table class="cp-table" data-source="weapons">
+          <thead><tr><th>#</th><th class="l">Игрок</th><th>Киллы</th><th>HS %</th><th>Точность</th><th>Урон</th><th>Доля</th></tr></thead>
+          <tbody data-draw="wTable"></tbody>
+        </table>
+      </div>
+      <p class="cp-cap">HS % — доля киллов в голову. Точность — доля выстрелов, которые попали. Урон — весь урон с этого оружия за всё время. Доля — какая часть всех киллов игрока сделана этим оружием. Для HS % и точности в сортировке учитываются игроки от 20 киллов.</p>
+    </div>
+    <div class="cp-card" id="wsignature">
+      <h2 class="cp-h">Почерк игроков</h2>
+      <p class="cp-cap">Любимое оружие каждого (от 30 игр): два главных ствола, доля AWP, доля пистолетов и общий процент хедшотов.</p>
+      <div class="cp-tablewrap">
+        <table class="cp-table" data-source="weapons">
+          <thead><tr><th class="l">Игрок</th><th class="l">Главное</th><th class="l">Второе</th><th>AWP</th><th>Пистолеты</th><th>HS %</th></tr></thead>
+          <tbody data-draw="wSignature"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="chem" class="cp-page" hidden>
+    <div class="cp-card" id="h2h">
+      <div class="cp-row">
+        <h2 class="cp-h">Один на один</h2>
+        <div class="cp-row cp-gap">
+          <select class="dash-select" data-draw="h2hA" aria-label="Игрок 1" data-source="league"></select>
+          <span class="cp-cap">против</span>
+          <select class="dash-select" data-draw="h2hB" aria-label="Игрок 2" data-source="league"></select>
+        </div>
+      </div>
+      <div data-draw="h2hBody" data-source="league duels pm"></div>
+    </div>
+    <div class="cp-card" id="derby">
+      <h2 class="cp-h">⚔️ Дерби</h2>
+      <p class="cp-cap">Пары, которые чаще всего попадали в разные команды (от 40 карт друг против друга), и счёт их очных встреч.</p>
+      <div class="cp-tablewrap">
+        <table class="cp-table">
+          <thead><tr><th class="l">Игрок 1</th><th>Счёт</th><th class="l">Игрок 2</th><th>Карт</th><th class="l">Ведёт</th></tr></thead>
+          <tbody data-draw="derbies" data-source="pm league"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cp-card" id="chemtable">
+      <h2 class="cp-h">Все пары</h2>
+      <p class="cp-cap">Пары, сыгравшие вместе от 15 матчей. «Химия» — насколько винрейт пары выше или ниже среднего винрейта этих двух игроков.</p>
+      <div class="cp-tablewrap">
+        <table class="cp-table" data-source="pairs" data-row-key="pair">
+          <thead><tr><th class="l" data-field="a_name">Игрок 1</th><th class="l" data-field="b_name">Игрок 2</th><th data-field="games">Вместе</th><th data-field="winrate">Победы</th><th data-field="lift">Химия</th></tr></thead>
+          <tbody data-draw="pairsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРАТЬ -->
+  <section id="play" class="cp-page" hidden>
+    <div class="g5-wrap">
+      <div class="g5-main">
+        <div class="ev-stepper" data-draw="g5Steps" data-source="league"></div>
+        <div class="g5-cards" data-draw="g5Main" data-source="league pm"></div>
+        <div class="lb-wrap lb-off" data-evlobby="1">
+          <div class="lb-main-col">
+            <div class="lb-top" data-draw="lobbyTop" data-source="league pm matches"></div>
+            <div class="lb-grid">
+              <div class="lb-team" data-draw="lobbyTeamA" data-source="league pm"></div>
+              <div class="lb-center" data-draw="lobbyCenter" data-source="league pm matches"></div>
+              <div class="lb-team" data-draw="lobbyTeamB" data-source="league pm"></div>
+            </div>
+            <div class="cp-card lb-veto lb-off">
+              <h2 class="cp-h">Карта матча</h2>
+              <div data-draw="lobbyVeto" data-source="league pm matches"></div>
+            </div>
+          </div>
+          <aside class="lb-side" data-draw="lobbySide" data-source="league pm matches"></aside>
+        </div>
+        <div class="g5-cards" data-draw="g5Live" data-source="league pm"></div>
+        <div class="g5-dev" data-draw="g5Dev" data-source="league"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="cp-page" hidden>
+    <div class="cp-card cp-faq">
+      <p class="cp-eyebrow">Помощь</p>
+      <h2 class="cp-h">Частые вопросы</h2>
+      <details class="cp-faq-i">
+        <summary>Как выбирается время сбора?</summary>
+        <div><ol>
+          <li>Любой игрок жмёт «Собрать КС» и предлагает несколько вариантов времени — всей лиге приходит уведомление.</li>
+          <li>Каждый отмечает <b>все</b> часы, когда может. Чем больше отметок — тем быстрее находится время.</li>
+          <li>Первое время, на которое набралось 10 человек, становится временем игры.</li>
+          <li>Если людей уже 10, а общего времени нет, время задаёт тот, кто добрал десятку. Вопрос «сдвигаемся?» приходит только тем, кому нужно подвинуться.</li>
+          <li>Больше 10 — запас. Кто-то снялся — первый из запаса заходит автоматически.</li>
+        </ol></div>
+      </details>
+      <details class="cp-faq-i">
+        <summary>Как делится баланс команд?</summary>
+        <div><p>Модель смотрит карьеру и последнюю форму каждого из десяти игроков и перебирает все 126 вариантов разбить их 5 на 5. Показываются самые ровные варианты — любой из десятки может листать их и утвердить. На наших играх модель угадывает победителя примерно в 65% случаев.</p></div>
+      </details>
+      <details class="cp-faq-i">
+        <summary>Кто такие наблюдатели?</summary>
+        <div><p>Игрок может добавить наблюдателя — например, жену — в настройках профиля (меню справа сверху). Наблюдатель видит сбор, время игры, счёт по картам и итог вечера своего игрока. Он может нажать «Отпускаю» или снять своего игрока с игры, пока не создано лобби — тогда место займёт первый из запаса.</p></div>
+      </details>
+      <details class="cp-faq-i">
+        <summary>Как сайт узнаёт меня через Steam?</summary>
+        <div><p>При входе Steam сообщает сайту только твой Steam ID — номер аккаунта, пароль сайт не видит. В каждом матче CyberShoke и FastCup записан Steam ID игроков, поэтому сайт находит тебя среди участников лиги. Вторые аккаунты склеены с основными.</p></div>
+      </details>
+      <details class="cp-faq-i">
+        <summary>Как считаются очки лиги?</summary>
+        <div><ul>
+          <li>Все начинали с 1000 очков. После каждой карты очки меняются: обычно на 10–30, в среднем около 18.</li>
+          <li><b>Победа — плюс, поражение — минус.</b> Обыграл команду сильнее твоей по очкам — получаешь больше. Проиграл, когда твоя команда была фаворитом, — теряешь больше.</li>
+          <li><b>Личная игра.</b> Сыграл лучше, чем обычно играет человек с твоими очками, — бонус. Хуже — штраф. Поэтому можно проиграть и всё равно получить очки, если тащил. А топам, чтобы расти дальше, мало просто попасть в победившую команду — надо играть на своём уровне.</li>
+          <li>Рейтинг (1.00, 1.30 и т. п.) — это другое: насколько хорошо ты играешь в среднем, по формуле в духе HLTV 3.0 (с учётом Swing — веса раунда). Очки — это результат с учётом побед и формы, рейтинг — качество игры.</li>
+        </ul></div>
+      </details>
+      <details class="cp-faq-i">
+        <summary>Откуда данные и как считали рейтинг?</summary>
+        <div><ul>
+      <li>Источники: CyberShoke (импорт закладкой со страницы «Сессии») и FastCup — формат данных общий; на демо-сайте лига вымышленная.</li>
+      <li>Игроки объединены по Steam ID; вторые аккаунты складываются с основными через <code>aliases</code> в league.config.json.</li>
+      <li>Рейтинг матча — «Рейтинг 3.0» в духе HLTV 3.0: 25% убийства + 33% Swing + 14% урон + 14% выживание + 8% KAST + 6% мультикиллы. Каждая часть — твоё значение за раунд, делённое на среднее по лиге (1.00 = средний уровень). Убийства и урон с поправкой на закуп команд: фраг по фулбаю с эко ценнее, чем добивание эко.</li>
+      <li>Swing — насколько твои фраги, смерти и плент сдвинули шанс команды выиграть раунд. Шанс считается моделью, обученной на 219 наших картах CyberShoke (5 005 раундов, 41 тыс. игровых ситуаций): сколько живых с каждой стороны, поставлена ли бомба, разница в закупе. Пример: 5в5 у T ≈ 48%, после первого фрага T ≈ 67%, 1в1 с бомбой у T ≈ 67%. Остаток раунда (победа/поражение) делится между выжившими. Для карт FastCup раундов нет — там Swing оценён по статистике карты моделью, обученной на картах CyberShoke (точность R² = 0.88).</li>
+      <li>Очки лиги (Elo): старт 1000; после каждой карты 24 × (результат − ожидание по средним очкам команд) + 60 × (рейтинг игрока − средний рейтинг карты − (очки игрока − средние очки карты) / 1000). Второе слагаемое сравнивает игру человека с тем, что ожидается на его уровне, поэтому очки не разгоняются бесконечно.</li>
+      <li>Форма — экспоненциальное среднее рейтинга с полураспадом 40 матчей. Сила для баланса = 50% рейтинга за всё время (подтянутого к 1.00 при малом числе раундов) + 50% формы. Шанс победы = 1 / (1 + e^(−10 × разница средних сил)).</li>
+      <li>Сторона T/CT на FastCup определена по номеру раунда на карте: смена после 12-го раунда, в овертайме — каждые 3 раунда.</li>
+    </ul></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- СКИНЫ -->
+  <section id="skins" class="cp-page" hidden>
+    <div class="cp-card sk2">
+      <div data-draw="skHead"></div>
+      <div class="sk2-body">
+        <aside class="sk2-side" data-draw="skPanel"></aside>
+        <div class="sk2-main" data-draw="skGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВЕЧЕРА -->
+  <section id="nights" class="cp-page" hidden>
+    <div class="cp-card">
+      <div class="cp-row">
+        <h2 class="cp-h">Страница вечера</h2>
+        <select class="dash-select" data-draw="nightSelect" aria-label="Игровой день" data-source="pm"></select>
+      </div>
+      <p class="cp-cap">Игровой день считается по вечеру Алматы: ночные карты после полуночи идут в тот же вечер. Очки ± — изменение очков лиги за вечер.</p>
+      <div class="cp-awards" data-draw="nightAwards" data-source="pm eloHist players"></div>
+      <div class="cp-mt" data-draw="nightSummary" data-source="pm eloHist players matches"></div>
+    </div>
+    <div data-draw="nightMaps" data-source="pm eloHist players matches"></div>
+  </section>
+
+  <!-- БАЛАНС -->
+  <section id="balance" class="cp-page" hidden>
+    <div class="cp-card">
+      <h2 class="cp-h">Баланс команд 2.0</h2>
+      <p class="cp-cap">Отметьте, кто играет. Сила игрока — 50% рейтинг за всё время, 50% свежая форма. На наших 868 картах такая модель угадывала победителя в 65% случаев (для сравнения: монетка — 50%). Можно выбрать карту: тогда учитывается, как каждый играет именно на ней.</p>
+      <details class="tg-box" open>
+        <summary>✈ Вставить из Telegram</summary>
+        <div data-draw="balTG" data-source="league"></div>
+      </details>
+      <div class="cp-roster" data-draw="roster" data-source="league"></div>
+      <div class="cp-actions">
+        <select class="dash-select" data-draw="mapSelect" aria-label="Карта" data-source="pm"></select>
+        <label class="cp-check"><input type="checkbox" id="cp-split-duos"> развести лучшие дуэты</label>
+        <button class="cp-btn primary" id="cp-split" type="button">Поделить</button>
+        <button class="cp-btn" id="cp-next" type="button">Другой вариант</button>
+        <button class="cp-btn" id="cp-clear" type="button">Сбросить</button>
+        <span class="cp-cap" data-draw="selCount">—</span>
+      </div>
+      <div data-draw="teams" data-source="league"></div>
+      <details class="tg-box cp-mt">
+        <summary>Имена и клички игроков</summary>
+        <div data-draw="namesEd" data-source="league"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- СЕЗОНЫ -->
+  <section id="season" class="cp-page" hidden>
+    <div class="cp-card" id="achievements">
+      <h2 class="cp-h">Зал славы</h2>
+      <p class="cp-cap">Рекорды за всё время.</p>
+      <div class="cp-awards" data-draw="hallOfFame" data-source="pm league"></div>
+    </div>
+    <div class="cp-card">
+      <div class="cp-row">
+        <h2 class="cp-h">Сезон</h2>
+        <select class="dash-select" data-draw="monthSelect" aria-label="Месяц" data-source="pm"></select>
+      </div>
+      <p class="cp-cap">Таблица месяца: средний рейтинг, победы и сколько очков лиги игрок набрал или потерял. От 3 матчей.</p>
+      <div class="cp-awards" data-draw="seasonAwards" data-source="pm eloHist"></div>
+      <div class="cp-tablewrap">
+        <table class="cp-table" data-source="pm">
+          <thead><tr><th>#</th><th class="l">Игрок</th><th>Карты</th><th>Рейтинг</th><th>Победы</th><th>Очки ±</th><th>K/D</th><th>ADR</th><th>Эйсы</th><th>4k</th></tr></thead>
+          <tbody data-draw="seasonTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="cp-foot">
+    <div class="cp-foot-l"><b>5x5.kz</b><span>Лига для своих в CS2 · с 2026 года</span></div>
+    <nav class="cp-foot-n"><a href="#faq" data-go="faq">FAQ</a><a href="#faq" data-go="faq">Политика конфиденциальности</a></nav>
+    <p class="cp-foot-c">© 2026 5x5.kz · Все права защищены · Не связано с Valve. Counter-Strike 2 — товарный знак Valve Corporation.</p>
+  </footer>
+</div>
+
+<script src="core.js"></script>
+<script src="views1.js"></script>
+<script src="views2.js"></script>
+<script src="views3.js"></script>
+<script src="views4.js"></script>
+<script src="views5.js"></script>
+<script src="names.js"></script>
+<script src="views6.js"></script>
+<script src="views7.js"></script>

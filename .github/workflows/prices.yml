@@ -1,0 +1,20 @@
+name: Цены скинов
+on:
+  schedule: [{cron: '0 0 * * 1'}]
+  workflow_dispatch:
+  push:
+    paths: ['scripts/prices-lib.mjs', 'scripts/build-prices.mjs', '.github/workflows/prices.yml']
+permissions:
+  contents: write
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node scripts/build-prices.mjs
+      - run: |
+          git config user.name "5x5.kz bot"; git config user.email "bot@5x5.kz"
+          git add site/prices.json
+          git diff --cached --quiet || (git commit -m "Цены скинов: еженедельное обновление" && git push)

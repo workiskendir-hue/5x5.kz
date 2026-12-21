@@ -1,0 +1,22 @@
+name: Импорт матчей CyberShoke
+on:
+  repository_dispatch: {types: [import]}
+  workflow_dispatch:
+  schedule: [{cron: '17 13-20 * * *'}]
+permissions: {contents: write}
+concurrency: {group: import, cancel-in-progress: false}
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scikit-learn
+      - run: python scripts/import_pending.py
+      - run: |
+          MSG=$(cat .import_summary); rm -f .import_summary
+          if [ -z "$MSG" ]; then echo "нечего добавлять"; exit 0; fi
+          git config user.name "5x5.kz bot"; git config user.email "bot@5x5.kz"
+          git add -A raw pm.json players.json matches.json duels.json weapons.json steam.json v2 site
+          git commit -m "$MSG" && git pull --rebase -q && git push

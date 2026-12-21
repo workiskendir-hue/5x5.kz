@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+standalone/cs2-league.html
+standalone/*.png
+.import_summary
+.DS_Store

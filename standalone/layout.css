@@ -1,0 +1,80 @@
+
+/* ===== Layout v3: compact + sidebar ===== */
+:root{--cds-gap-lg:14px;--cds-gap-md:12px}
+body{padding:0 12px 32px!important;max-width:1180px}
+.cp{gap:12px!important}
+.cp-page{gap:12px!important}
+.cp-card{padding:16px!important;border-radius:14px!important}
+.cp-h{font-size:15px!important;margin:0 0 4px!important}
+.cp-cap{font-size:12px!important;line-height:1.4;margin:0 0 10px!important}
+.cp-mt{margin-top:12px!important}
+.cp-row{gap:8px!important;min-width:0}
+.cp-row>*{min-width:0}
+.cp-row .cp-row{flex-wrap:wrap}
+.cp-btn,.cp-wsort{white-space:nowrap;padding:7px 12px!important;font-size:13px!important;line-height:1.2}
+.dash-select{max-width:100%;padding:7px 28px 7px 10px!important;font-size:14px}
+/* header */
+.cp-head{gap:0!important;padding-top:14px!important}
+.cp-head>div:first-child{padding:4px 0 14px}
+.cp-eyebrow{font-size:12px!important;margin:0 0 6px!important}
+.cp-title{font-size:clamp(26px,4.2vw,40px)!important;line-height:1.05}
+.cp-sub{font-size:14px!important;margin-top:8px!important;max-width:720px}
+.cp-cta{margin-top:12px!important;gap:8px!important}
+.cp-cta button{padding:9px 16px!important;font-size:14px;border-radius:9px!important}
+.cp-brand{display:none}
+/* mobile top bar */
+.cp-tabs{position:sticky;top:0;z-index:20;margin:0 -12px!important;padding:0 8px!important;gap:0!important}
+.cp-tab{padding:12px 10px!important;font-size:12.5px!important}
+/* mobile fixes */
+@media (max-width:600px){
+  .cp-card{padding:12px!important}
+  .cp-awards,.cp-badges{gap:8px!important}
+  .cp-badge{padding:10px!important}
+  .cp-kpis{gap:8px!important}
+  .cp-kpi{padding:10px!important}
+  .cp-kpi .v{font-size:20px!important}
+  #recap>.cp-row>.cp-row{display:grid!important;grid-template-columns:repeat(2,1fr);width:100%}
+  #recap .cp-per{width:100%;text-align:center}
+  .cp-row>.cp-h{flex:1 1 100%}
+  .cp-row>select.dash-select{flex:1 1 100%}
+  .cp-row .cp-row.cp-gap{width:100%}
+  .cp-row .cp-row.cp-gap>select{flex:1 1 0}
+  .cp-cta button{flex:1 1 0!important;padding:10px 8px!important}
+  .cp-me-head{margin-bottom:8px}
+  .cp-me-name{font-size:19px}
+  .cp-night-map{padding:10px}
+}
+
+.cp-me-foot{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:4px}
+#me .cp-kpis{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))!important}
+@media (max-width:600px){
+  #me .cp-kpis{grid-template-columns:repeat(2,1fr)!important;gap:6px!important}
+  #me .cp-kpi{padding:8px!important}
+  #me .cp-kpi .v{font-size:17px!important}
+  #me .cp-kpi .k{font-size:10px!important}
+  .cp-me-foot>*{flex:1 1 0}
+  .cp-tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+}
+@media (min-width:1000px){.cp-head .cp-eyebrow{display:none}}
+/* desktop sidebar */
+@media (min-width:1000px){
+  body{padding:0 28px 40px 252px!important;max-width:1400px}
+  .cp-tabs{position:fixed!important;left:0;top:0;bottom:0;width:224px;margin:0!important;padding:20px 12px!important;flex-direction:column!important;flex-wrap:nowrap!important;
+    overflow-y:auto;border-bottom:0!important;border-right:1px solid #1c1c21!important;background:rgba(5,5,7,.92)!important;gap:2px!important}
+  .cp-brand{display:block;padding:4px 12px 20px;font-family:var(--mono);color:#00ffff;font-size:12px;line-height:1.5}
+  .cp-brand b{display:block;font-family:var(--font-anthropic-sans);color:#fff;font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .cp-tab{text-align:left;border:0!important;border-radius:10px;padding:10px 12px!important;font-size:13.5px!important}
+  .cp-tab:hover{background:#101014;color:#fff!important}
+  .cp-tab.on{background:rgba(0,255,255,.08);box-shadow:inset 2px 0 0 #00ffff}
+  .cp-head{padding-top:24px!important}
+}
+.cp-night-map{background:linear-gradient(180deg,#0c0c0f,#08080a);border-color:#1c1c21!important;margin-top:12px!important}
+@media (min-width:1000px){
+  .cp-night-map{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+  .cp-night-h{grid-column:1/-1}
+}
+.cp-guest{font-family:var(--mono);font-size:9px;color:#8b8b95;border:1px solid #2a2a33;border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:1px}
+/* единый левый край: первая колонка таблиц прижата к краю карточки */
+.cp-table th:first-child,.cp-table td:first-child{padding-left:0!important;text-align:left!important}
+.cp-table th:last-child,.cp-table td:last-child{padding-right:0!important}
+.cp-table th.l,.cp-table td.l{text-align:left!important}
