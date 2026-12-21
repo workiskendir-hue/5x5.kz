@@ -5,6 +5,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROO
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 from parse_t import parse
 SITE = os.environ.get('SITE_URL') or json.load(open('league.config.json')).get('site_url')
+if not SITE or 'YOUR-' in SITE:
+    print('site_url не настроен в league.config.json — пропускаю'); open('.import_summary', 'w').write(''); sys.exit(0)
 req = urllib.request.Request(SITE + '/api/import/pending', headers={'User-Agent': '5x5-import'})
 items = json.load(urllib.request.urlopen(req, timeout=30)).get('items', [])
 full = json.load(open('raw/cybershoke_full.json')); have = {m['id'] for m in full['matches']}
